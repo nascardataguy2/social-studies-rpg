@@ -363,6 +363,40 @@ function mathQs(){
   return rows;
 }
 const QUESTION_SETS = [
+ {key:"putter", label:"2nd Grade Vocab: Mr. Putter and Tabby See the Stars", q:[
+["something exciting that a person does", "adventure", "neighbor", "nighttime", "moonlight"],
+["greatly pleased", "delighted", "grumbled", "nighttime", "neighbor"],
+["imagined while asleep or awake", "dreamed", "enjoyed", "neighbor", "moonlight"],
+["liked very much", "enjoyed", "grumbled", "neighbor", "dreamed"],
+["made a low, rumbling sound", "grumbled", "delighted", "dreamed", "neighbor"],
+["the glow from the moon", "moonlight", "neighbor", "nighttime", "adventure"],
+["someone who lives nearby", "neighbor", "enjoyed", "moonlight", "adventure"],
+["the dark part of the day", "nighttime", "delighted", "enjoyed", "neighbor"]
+ ]},
+ {key:"puttersp", label:"2nd Grade Spelling: Mr. Putter and Tabby See the Stars (Listen and Pick)", mode:"listen", q:[
+["light", "light", "lite", "lyte", "ligt"],
+["sight", "sight", "sigt", "syte", "siht"],
+["mind", "mind", "mynd", "miend", "minde"],
+["cry", "cry", "cri", "crie", "cryy"],
+["tie", "tie", "ty", "tye", "tiee"],
+["high", "high", "hy", "hie", "hihg"],
+["wild", "wild", "wyld", "wilde", "whild"],
+["dry", "dry", "dri", "drie", "drye"],
+["try", "try", "tri", "trie", "trye"],
+["lie", "lie", "lii", "liy", "lyie"]
+ ]},
+ {key:"putterty", label:"2nd Grade Spelling: Mr. Putter and Tabby See the Stars (Listen and Type)", mode:"type", q:[
+["light", "light"],
+["sight", "sight"],
+["mind", "mind"],
+["cry", "cry"],
+["tie", "tie"],
+["high", "high"],
+["wild", "wild"],
+["dry", "dry"],
+["try", "try"],
+["lie", "lie"]
+ ]},
  {key:"biblio", label:"2nd Grade Vocab: Biblioburro", q:[
 ["from one side to the other", "across", "ideas", "solution", "countryside"],
 ["to take and return later", "borrow", "villages", "solution", "ideas"],
@@ -581,9 +615,9 @@ const QUESTION_SETS = [
  ]},
  {key:"math", label:"2nd Grade Math", gen:mathQs, q:mathQs()}
 ];
-// The picked set is remembered on this device. "biblio" (this week) is the default.
-// The storage name changed to "badmascots_qset6" so every device starts on this week once.
-let SET_KEY = (()=>{try{const k=localStorage.getItem("badmascots_qset6");if(QUESTION_SETS.some(x=>x.key===k))return k}catch(e){}return "biblio"})();
+// The picked set is remembered on this device. "putter" (this week) is the default.
+// The storage name changed to "badmascots_qset7" so every device starts on this week once.
+let SET_KEY = (()=>{try{const k=localStorage.getItem("badmascots_qset7");if(QUESTION_SETS.some(x=>x.key===k))return k}catch(e){}return "putter"})();
 function curSet(){return QUESTION_SETS.find(x=>x.key===SET_KEY)||QUESTION_SETS[0]}
 // Spelling sets: "listen" = hear the word and pick the spelling, "type" = hear the word and type it.
 function qMode(){return curSet().mode||""}
@@ -800,7 +834,7 @@ function setPicker(){
 }
 function wirePicker(){
   const sel=$("#qset"); if(!sel)return;
-  sel.onchange=()=>{SET_KEY=sel.value; try{localStorage.setItem("badmascots_qset6",SET_KEY)}catch(e){}
+  sel.onchange=()=>{SET_KEY=sel.value; try{localStorage.setItem("badmascots_qset7",SET_KEY)}catch(e){}
     WEEK_LABEL=curSet().label; QUESTIONS=curSet().q; BATTLE_QUESTIONS=QUESTIONS; run=null; renderPlay()};
 }
 function renderPlay(){
