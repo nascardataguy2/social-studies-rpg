@@ -2343,7 +2343,7 @@ function renderBM2(justWon){
   const el = $("#tab-bm2");
   try{ if(/[?&]unlock=level2(&|$)/.test(location.search)) localStorage.setItem("bm2_l2", "1"); }catch(e){}   // secret test link: ?unlock=level2
   let l2Open = false; try{ l2Open = localStorage.getItem("bm2_l2") === "1"; }catch(e){}
-  el.innerHTML = '<div class="panel"><div class="bm2hero"><img alt="The Old Man" src="'+ART.oldman+'"><div class="tx">'+
+  el.innerHTML = '<div class="panel" style="border:2px solid #c8921a"><h2>Christmas Special: Escape Santa</h2><p>Santa is loose in the halls. Find all 10 Bad Mascots cards and escape to keep them in your collection, plus a Premium pack.</p><button class="btn" id="xmasGo">Play Escape Santa</button></div>'+'<div class="panel"><div class="bm2hero"><img alt="The Old Man" src="'+ART.oldman+'"><div class="tx">'+
     '<h2>Bad Mascots 2: The Abandoned Park</h2><h3 style="margin:4px 0 8px">Level 1: Max\'s Missing Cards</h3>'+
     (justWon ? '<p><b>You got Max\'s cards back!</b> The cards from your '+WIN_PACKS+' Premium packs are in My Collection.</p>' : '')+
     '<p>Max is locked in a dungeon in the old park under the park, and his cards are lost in its halls. Find all 10 of Max\'s cards to win <b>'+WIN_PACKS+' Premium packs</b>.</p>'+
@@ -2363,6 +2363,7 @@ function renderBM2(justWon){
     '</div></div>';
   const b = $("#bm2go");
   b.onclick = ()=>openMaze(1);
+  const xg = $("#xmasGo"); if(xg) xg.onclick = ()=>{ try{ if(typeof S!=="undefined" && S && S.id) localStorage.setItem("bm_xmas_id", S.id); }catch(e){} location.href = "/p/escape-santa.html"; };
   const b2 = $("#bm2go2"); if(b2) b2.onclick = ()=>openMaze(2);
   if(!READY) loadAll().then(()=>{ const x = $("#bm2go"); if(x){ x.disabled = false; x.textContent = "Enter the park"; } const y = $("#bm2go2"); if(y){ y.disabled = false; y.textContent = "Start Level 2"; } });
 }
