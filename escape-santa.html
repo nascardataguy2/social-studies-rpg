@@ -34,6 +34,10 @@
   @keyframes shake2{0%{transform:translate(-50.8%,-49.5%) scale(1.07)}50%{transform:translate(-49.3%,-50.6%) scale(1.04)}100%{transform:translate(-50.5%,-50.4%) scale(1.07)}}
   #scareMsg{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-weight:900;font-size:52px;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;display:none}
   #scareMsg small{display:block;font-size:26px;margin-top:6px;-webkit-text-stroke:5px #000}
+  #musicBtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:13;font:inherit;font-weight:900;font-size:20px;color:#fff3d6;background:rgba(10,8,18,.72);border:3px solid rgba(255,243,214,.7);border-radius:99px;padding:7px 18px;cursor:pointer;white-space:nowrap;text-align:center}
+  #musicBtn.on{background:rgba(31,107,58,.85);border-color:#f0b429}
+  #musicNow{display:block;font-size:13px;font-weight:800;opacity:.85}
+  #fMusic{margin-top:8px;width:100%;font-size:20px}
 
   /* ===== sign-in screen (normal page, works on any screen) ===== */
   #front{position:fixed;inset:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#0b0b12 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;padding:18px 14px 28px}
@@ -135,6 +139,7 @@
   <canvas id="c" width="1280" height="720"></canvas>
   <div id="toast"><img id="tImg" alt=""><div><div id="tNum"></div><div id="tName"></div><div id="tRar"></div></div></div>
   <div id="joy"><i></i></div>
+  <button id="musicBtn" type="button">Music<span id="musicNow"></span></button>
   <div id="touchHelp" class="hide"><span>Drag here to walk</span><span>Drag here to look</span></div>
   <div id="scare"><img id="santaImg" alt=""><div id="scareMsg">SANTA CAUGHT YOU!<small id="scareSmall">All 10 cards go back. Press SPACE to try again.</small></div></div>
 </div></div>
@@ -157,6 +162,7 @@
     </div>
     <div id="signErr" class="err"></div>
     <button id="startBtn" class="btn" type="button">START</button>
+    <button id="fMusic" class="btn alt" type="button">Music</button>
   </div>
 </div>
 
@@ -579,6 +585,60 @@ function postSave(snap){
   return fetch(SAVE_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(snap)});
 }
 
+/* ===== Christmas music (public-domain melodies, played as music-box notes; off until the player turns it on) ===== */
+const SONGS = [
+ {t:"Jingle Bells",bpm:176,n:"G3:1 E4:1 D4:1 C4:1 G3:3 G3:.5 G3:.5 G3:1 E4:1 D4:1 C4:1 A3:4 A3:1 F4:1 E4:1 D4:1 B3:4 G4:1 G4:1 F4:1 D4:1 E4:4 G3:1 E4:1 D4:1 C4:1 G3:4 G3:1 E4:1 D4:1 C4:1 A3:3 A3:1 A3:1 F4:1 E4:1 D4:1 G4:1 G4:1 G4:1 G4:1 A4:1 G4:1 F4:1 D4:1 C4:4 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2 E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:.5 E4:4 F4:1 F4:1 F4:1.5 F4:.5 F4:1 E4:1 E4:1 E4:.5 E4:.5 G4:1 G4:1 F4:1 D4:1 C4:4"},
+ {t:"Deck the Halls",bpm:132,n:"G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:.5 E4:.5 F4:.5 D4:.5 E4:1.5 D4:.5 C4:1 B3:1 C4:2 D4:1.5 E4:.5 F4:1 D4:1 E4:1.5 F4:.5 G4:1 D4:1 E4:.5 F4:.5 G4:1 A4:.5 B4:.5 C5:1 B4:1 A4:1 G4:2 G4:1.5 F4:.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 A4:.5 A4:.5 A4:.5 A4:.5 G4:1.5 F4:.5 E4:1 D4:1 C4:2"},
+ {t:"We Wish You a Merry Christmas",bpm:150,n:"G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:2 G4:1 C5:1 C5:1 C5:1 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 D5:1 E5:1 D5:1 C5:1 G5:1 G4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:3"},
+ {t:"Joy to the World",bpm:110,n:"C5:1 B4:.75 A4:.25 G4:1.5 F4:.5 E4:1 D4:1 C4:1.5 G4:.5 A4:1.5 A4:.5 B4:1.5 B4:.5 C5:2 C5:.5 C5:.5 B4:.5 A4:.5 G4:.5 G4:.75 F4:.25 E4:.5 C5:.5 C5:.5 B4:.5 A4:.5 G4:.5 G4:.75 F4:.25 E4:.5 E4:.5 E4:.5 E4:.5 E4:.5 E4:.25 F4:.25 G4:1.5 F4:.25 E4:.25 D4:.5 D4:.5 D4:.5 D4:.25 E4:.25 F4:1.5 E4:.25 D4:.25 C4:.5 C5:.75 A4:.25 G4:.75 F4:.25 E4:.5 F4:.5 E4:1 D4:1 C4:2"},
+ {t:"Silent Night",bpm:96,n:"G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1 G4:1 E4:1 G4:1.5 F4:.5 D4:1 C4:6"},
+ {t:"Hark! The Herald Angels Sing",bpm:120,n:"G4:1 C5:1 C5:1.5 B4:.5 C5:1 E5:1 E5:1 D5:1 G5:1 G5:1 G5:1.5 F5:.5 E5:1 D5:1 E5:2 G4:1 C5:1 C5:1.5 B4:.5 C5:1 E5:1 E5:1 D5:1 G5:1 D5:1 D5:1.5 B4:.5 B4:1 A4:1 G4:2 G5:1 G5:1 G5:1 C5:1 F5:1 E5:1 E5:1 D5:1 G5:1 G5:1 G5:1 C5:1 F5:1 E5:1 E5:1 D5:1 A5:1.5 A5:.5 A5:1 G5:1 F5:1 E5:1 F5:2 D5:1 E5:.5 F5:.5 G5:1.5 C5:.5 C5:1 D5:1 E5:2 A5:1.5 A5:.5 A5:1 G5:1 F5:1 E5:1 F5:2 D5:1 E5:.5 F5:.5 G5:1.5 C5:.5 C5:1 D5:1 C5:2"}
+];
+const NOTE_I = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function noteHz(n){const m=/^([A-G])(#|b)?(\d)$/.exec(n);if(!m)return 0;let k=NOTE_I[m[1]]+(m[2]==="#"?1:m[2]==="b"?-1:0)+12*(+m[3]+1);return 440*Math.pow(2,(k-69)/12)}
+let musicOn=false, mCtx=null, mOut=null, mTimer=null, mSong=0;
+try{ musicOn = localStorage.getItem("es_music")==="1"; }catch(e){}
+function musicStop(){clearTimeout(mTimer);mTimer=null;if(mOut){try{mOut.disconnect()}catch(e){}mOut=null}}
+function musicPlay(){
+  musicStop();
+  try{ if(!mCtx) mCtx=new (window.AudioContext||window.webkitAudioContext)(); if(mCtx.state==="suspended") mCtx.resume(); }catch(e){return}
+  const song=SONGS[mSong%SONGS.length]; mSong++;
+  mOut=mCtx.createGain(); mOut.gain.value=0.13; mOut.connect(mCtx.destination);
+  const beat=60/song.bpm; let t=mCtx.currentTime+0.15;
+  song.n.split(" ").forEach(tok=>{
+    const [nm,b]=tok.split(":"), d=parseFloat(b)*beat, hz=noteHz(nm);
+    if(hz){
+      [[hz,"triangle",1],[hz*2,"sine",0.25]].forEach(([f,type,v])=>{
+        const o=mCtx.createOscillator(), g=mCtx.createGain(); o.type=type; o.frequency.value=f;
+        const len=Math.min(Math.max(d*1.1,0.25),1.6);
+        g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(v,t+0.012); g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+        o.connect(g); g.connect(mOut); o.start(t); o.stop(t+len+0.05);
+      });
+    }
+    t+=d;
+  });
+  const left=(t-mCtx.currentTime)*1000+1800;
+  mTimer=setTimeout(()=>{ if(musicOn) musicPlay(); },left);
+  $("musicNow").textContent=song.t;
+}
+function musicLabels(){
+  $("musicBtn").firstChild.textContent = (musicOn ? "♪ Music: On" : "♪ Music: Off") + (TOUCH ? "" : "  (M key)");
+  $("musicBtn").classList.toggle("on",musicOn);
+  $("fMusic").textContent = musicOn ? "♪ Music: On" : "♪ Music: Off";
+  $("fMusic").classList.toggle("on",musicOn);
+  if(!musicOn) $("musicNow").textContent = "";
+}
+function musicToggle(){
+  musicOn=!musicOn; try{ localStorage.setItem("es_music", musicOn?"1":"0"); }catch(e){}
+  musicLabels();
+  if(musicOn){ if(!mTimer) musicPlay(); } else musicStop();
+}
+$("musicBtn").addEventListener("pointerdown", e=>{ e.stopPropagation(); });
+$("musicBtn").addEventListener("click", e=>{ e.stopPropagation(); musicToggle(); });
+$("fMusic").addEventListener("click", musicToggle);
+addEventListener("keydown", e=>{ if(e.code==="KeyM" && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) musicToggle(); });
+musicLabels();
+
 /* ===== sign in ===== */
 try{ const lastId = localStorage.getItem("bm_xmas_id"); if(lastId) $("idIn").value = lastId; }catch(e){}
 $("startBtn").addEventListener("click", async ()=>{
@@ -593,6 +653,7 @@ $("startBtn").addEventListener("click", async ()=>{
   if(!READY){ err.textContent = "Still loading the game. Press Start again in a second."; return; }
   err.textContent = "";
   PLAYER = { id, name: (r.rec && r.rec.name) || nm };
+  if(musicOn && !mTimer) musicPlay();   // browsers only allow sound after a tap or click
   $("front").classList.add("hide");
   begin();
 });
