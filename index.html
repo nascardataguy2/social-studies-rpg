@@ -384,6 +384,52 @@ function mathQs(){
   return rows;
 }
 const QUESTION_SETS = [
+ {key:"music", label:"2nd Grade Vocab: Many Ways to Enjoy Music", q:[
+["shouted with happiness", "cheered", "rhythm", "sounds", "concert"],
+["a musical program", "concert", "movements", "understood", "music"],
+["an object that makes music", "instrument", "movements", "cheered", "concert"],
+["acts of motion", "movements", "concert", "instrument", "rhythm"],
+["a group of sounds that make songs", "music", "cheered", "understood", "concert"],
+["the repeating beats of sounds in order", "rhythm", "music", "concert", "movements"],
+["things that can be heard", "sounds", "instrument", "rhythm", "concert"],
+["to know or get the meaning", "understood", "music", "sounds", "instrument"]
+ ]},
+ {key:"musicsp", label:"2nd Grade Spelling: Many Ways to Enjoy Music (Listen and Pick)", mode:"listen", q:[
+["cute", "cute", "kute", "cuet", "cyute"],
+["cube", "cube", "kube", "cueb", "cubbe"],
+["fumes", "fumes", "fums", "fewms", "fuems"],
+["music", "music", "musik", "muzic", "mewsic"],
+["unit", "unit", "younit", "unet", "unitt"],
+["menu", "menu", "menew", "menue", "menyu"],
+["few", "few", "fue", "fuw", "fewe"],
+["pew", "pew", "pue", "peu", "pewe"],
+["fuel", "fuel", "fule", "fewl", "fuell"],
+["cues", "cues", "cuse", "kues", "qeus"]
+ ]},
+ {key:"musicty", label:"2nd Grade Spelling: Many Ways to Enjoy Music (Listen and Type)", mode:"type", q:[
+["cute", "cute"],
+["cube", "cube"],
+["fumes", "fumes"],
+["music", "music"],
+["unit", "unit"],
+["menu", "menu"],
+["few", "few"],
+["pew", "pew"],
+["fuel", "fuel"],
+["cues", "cues"]
+ ]},
+ {key:"forces", label:"2nd Grade Reading: Forces at Work", q:[
+["What is a force?", "a push or a pull", "a loud sound", "a kind of rock", "a type of food"],
+["What happens when you push a door?", "It opens.", "It shuts.", "It breaks.", "Nothing happens."],
+["What does gravity do?", "It pulls objects to Earth.", "It pushes things into the sky.", "It makes things hot.", "It makes sounds."],
+["What happens when you drop a pencil?", "It falls.", "It floats.", "It flies up.", "It stays in the air."],
+["When does friction happen?", "when two things rub against each other", "when it rains", "when it gets dark", "when you sing"],
+["What does friction do?", "It makes things move more slowly.", "It makes things move faster.", "It makes things float.", "It makes things bigger."],
+["Which makes less friction?", "a smooth slide", "a bumpy path", "long grass", "a rough road"],
+["What keeps soccer players from slipping?", "Their shoes dig into the ground.", "The wind holds them up.", "The ball pulls them.", "Gravity pushes them up."],
+["How does the boy stop his bike?", "He uses the brakes.", "He pushes the pedals.", "He rings a bell.", "He jumps off."],
+["Why do swimmers wear special suits?", "to make less friction with the water", "to stay warm", "to look nice", "to float on top"]
+ ]},
  {key:"putter", label:"2nd Grade Vocab: Mr. Putter and Tabby See the Stars", q:[
 ["something exciting that a person does", "adventure", "neighbor", "nighttime", "moonlight"],
 ["greatly pleased", "delighted", "grumbled", "nighttime", "neighbor"],
@@ -648,9 +694,9 @@ const QUESTION_SETS = [
  ]},
  {key:"math", label:"2nd Grade Math", gen:mathQs, q:mathQs()}
 ];
-// The picked set is remembered on this device. "putter" (this week) is the default.
-// The storage name changed to "badmascots_qset7" so every device starts on this week once.
-let SET_KEY = (()=>{try{const k=localStorage.getItem("badmascots_qset7");if(QUESTION_SETS.some(x=>x.key===k))return k}catch(e){}return "putter"})();
+// The picked set is remembered on this device. "music" (this week) is the default.
+// The storage name changed to "badmascots_qset8" so every device starts on this week once.
+let SET_KEY = (()=>{try{const k=localStorage.getItem("badmascots_qset8");if(QUESTION_SETS.some(x=>x.key===k))return k}catch(e){}return "music"})();
 function curSet(){return QUESTION_SETS.find(x=>x.key===SET_KEY)||QUESTION_SETS[0]}
 // Spelling sets: "listen" = hear the word and pick the spelling, "type" = hear the word and type it.
 function qMode(){return curSet().mode||""}
@@ -862,7 +908,7 @@ function show(t){
 let run = null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // This week's sets get big buttons above the list, so they are easy to find. Change this list each week.
-const THIS_WEEK = ["putter","puttersp","putterty","city"];
+const THIS_WEEK = ["music","musicsp","musicty","forces"];
 function shortLabel(x){const m=x.label.match(/^2nd Grade (\w+)[^(]*(\(.*\))?/);return m?(m[1]+(m[2]?" "+m[2]:"")):x.label}
 function setPicker(){
   const wk=THIS_WEEK.map(k=>QUESTION_SETS.find(x=>x.key===k)).filter(Boolean);
@@ -873,7 +919,7 @@ function setPicker(){
 }
 function wirePicker(){
   const sel=$("#qset"); if(!sel)return;
-  const pick=k=>{SET_KEY=k; try{localStorage.setItem("badmascots_qset7",SET_KEY)}catch(e){}
+  const pick=k=>{SET_KEY=k; try{localStorage.setItem("badmascots_qset8",SET_KEY)}catch(e){}
     WEEK_LABEL=curSet().label; QUESTIONS=curSet().q; BATTLE_QUESTIONS=QUESTIONS; run=null; renderPlay()};
   sel.onchange=()=>pick(sel.value);
   document.querySelectorAll("#tab-play [data-qk]").forEach(b=>b.onclick=()=>pick(b.dataset.qk));
@@ -2409,7 +2455,7 @@ window.__cg = {get S(){return S},get B(){return B},rollCard,PACKS,CARDS,SELL,get
 
 <script type="text/javascript" src="https://www.blogger.com/static/v1/widgets/3147741703-widgets.js"></script>
 <script type='text/javascript'>
-window['__wavt'] = 'AOHn_-2MIoSP83YzSdLoETs1oC00:1796679591103';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d7132568366547608714','//www.playbadmascots.com/','7132568366547608714');
+window['__wavt'] = 'AOHn_-1Ny3fN98rxTekclnfFXrtE:1796681133416';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d7132568366547608714','//www.playbadmascots.com/','7132568366547608714');
 _WidgetManager._SetDataContext([{'name': 'blog', 'data': {'blogId': '7132568366547608714', 'title': 'Bad Mascots', 'url': 'https://www.playbadmascots.com/', 'canonicalUrl': 'https://www.playbadmascots.com/', 'homepageUrl': 'https://www.playbadmascots.com/', 'searchUrl': 'https://www.playbadmascots.com/search', 'canonicalHomepageUrl': 'https://www.playbadmascots.com/', 'blogspotFaviconUrl': 'https://www.playbadmascots.com/favicon.ico', 'bloggerUrl': 'https://www.blogger.com', 'hasCustomDomain': true, 'httpsEnabled': true, 'enabledCommentProfileImages': true, 'gPlusViewType': 'FILTERED_POSTMOD', 'adultContent': false, 'analyticsAccountNumber': 'G-KQSSN645DZ', 'analytics4': true, 'encoding': 'UTF-8', 'locale': 'en', 'localeUnderscoreDelimited': 'en', 'languageDirection': 'ltr', 'isPrivate': false, 'isMobile': false, 'isMobileRequest': false, 'mobileClass': '', 'isPrivateBlog': false, 'isDynamicViewsAvailable': true, 'feedLinks': '\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Bad Mascots - Atom\x22 href\x3d\x22https://www.playbadmascots.com/feeds/posts/default\x22 /\x3e\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/rss+xml\x22 title\x3d\x22Bad Mascots - RSS\x22 href\x3d\x22https://www.playbadmascots.com/feeds/posts/default?alt\x3drss\x22 /\x3e\n\x3clink rel\x3d\x22service.post\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Bad Mascots - Atom\x22 href\x3d\x22https://www.blogger.com/feeds/7132568366547608714/posts/default\x22 /\x3e\n', 'meTag': '\x3clink rel\x3d\x22me\x22 href\x3d\x22https://www.blogger.com/profile/16603420156358977960\x22 /\x3e\n', 'adsenseHostId': 'ca-host-pub-1556223355139109', 'adsenseHasAds': false, 'adsenseAutoAds': false, 'boqCommentIframeForm': true, 'loginRedirectParam': '', 'view': '', 'dynamicViewsCommentsSrc': '//www.blogblog.com/dynamicviews/4224c15c4e7c9321/js/comments.js', 'dynamicViewsScriptSrc': '//www.blogblog.com/dynamicviews/08d8bf48b2b81911', 'plusOneApiSrc': 'https://apis.google.com/js/platform.js', 'disableGComments': true, 'interstitialAccepted': false, 'sharing': {'platforms': [{'name': 'Get link', 'key': 'link', 'shareMessage': 'Get link', 'target': ''}, {'name': 'Facebook', 'key': 'facebook', 'shareMessage': 'Share to Facebook', 'target': 'facebook'}, {'name': 'BlogThis!', 'key': 'blogThis', 'shareMessage': 'BlogThis!', 'target': 'blog'}, {'name': 'X', 'key': 'twitter', 'shareMessage': 'Share to X', 'target': 'twitter'}, {'name': 'Pinterest', 'key': 'pinterest', 'shareMessage': 'Share to Pinterest', 'target': 'pinterest'}, {'name': 'Email', 'key': 'email', 'shareMessage': 'Email', 'target': 'email'}], 'disableGooglePlus': true, 'googlePlusShareButtonWidth': 0, 'googlePlusBootstrap': '\x3cscript type\x3d\x22text/javascript\x22\x3ewindow.___gcfg \x3d {\x27lang\x27: \x27en\x27};\x3c/script\x3e'}, 'hasCustomJumpLinkMessage': false, 'jumpLinkMessage': 'Read more', 'pageType': 'index', 'pageName': '', 'pageTitle': 'Bad Mascots', 'metaDescription': 'Bad Mascots is a free vocabulary card-battle game for kids. Answer word questions, earn tokens, open packs, and battle spooky mascots.'}}, {'name': 'features', 'data': {}}, {'name': 'messages', 'data': {'edit': 'Edit', 'linkCopiedToClipboard': 'Link copied to clipboard!', 'ok': 'Ok', 'postLink': 'Post Link'}}, {'name': 'template', 'data': {'name': 'custom', 'localizedName': 'Custom', 'isResponsive': true, 'isAlternateRendering': false, 'isCustom': true}}, {'name': 'view', 'data': {'classic': {'name': 'classic', 'url': '?view\x3dclassic'}, 'flipcard': {'name': 'flipcard', 'url': '?view\x3dflipcard'}, 'magazine': {'name': 'magazine', 'url': '?view\x3dmagazine'}, 'mosaic': {'name': 'mosaic', 'url': '?view\x3dmosaic'}, 'sidebar': {'name': 'sidebar', 'url': '?view\x3dsidebar'}, 'snapshot': {'name': 'snapshot', 'url': '?view\x3dsnapshot'}, 'timeslide': {'name': 'timeslide', 'url': '?view\x3dtimeslide'}, 'isMobile': false, 'title': 'Bad Mascots', 'description': 'Bad Mascots is a free vocabulary card-battle game for kids. Answer word questions, earn tokens, open packs, and battle spooky mascots.', 'url': 'https://www.playbadmascots.com/', 'type': 'feed', 'isSingleItem': false, 'isMultipleItems': true, 'isError': false, 'isPage': false, 'isPost': false, 'isHomepage': true, 'isArchive': false, 'isLabelSearch': false}}]);
 </script>
 </body>
