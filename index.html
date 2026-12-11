@@ -385,6 +385,40 @@ function mathQs(){
   return rows;
 }
 const QUESTION_SETS = [
+ {key:"fall", label:"2nd Grade Vocab: I Fall Down", q:[
+["causing great wonder", "amazing", "force", "objects", "speed"],
+["something that moves or stops a body", "force", "weight", "measure", "true"],
+["to find the size of something", "measure", "proved", "speed", "objects"],
+["things", "objects", "force", "amazing", "weight"],
+["showed to be true", "proved", "measure", "true", "speed"],
+["fast motion", "speed", "weight", "force", "objects"],
+["not false or wrong", "true", "proved", "amazing", "measure"],
+["how heavy something is", "weight", "speed", "measure", "force"]
+ ]},
+ {key:"fallsp", label:"2nd Grade Spelling: I Fall Down (Listen and Pick)", mode:"listen", q:[
+["nail", "nail", "nale", "nayl", "naill"],
+["train", "train", "trane", "trayn", "trian"],
+["main", "main", "mayn", "mian", "maine"],
+["hay", "hay", "hae", "hai", "haye"],
+["stay", "stay", "stai", "staye", "stae"],
+["break", "break", "braik", "breik", "braek"],
+["steak", "steak", "staik", "steek", "staek"],
+["weigh", "weigh", "wayh", "weyh", "wiegh"],
+["sleigh", "sleigh", "slaigh", "sleagh", "sliegh"],
+["prey", "prey", "praey", "prei", "prae"]
+ ]},
+ {key:"fallty", label:"2nd Grade Spelling: I Fall Down (Listen and Type)", mode:"type", q:[
+["nail", "nail"],
+["train", "train"],
+["main", "main"],
+["hay", "hay"],
+["stay", "stay"],
+["break", "break"],
+["steak", "steak"],
+["weigh", "weigh"],
+["sleigh", "sleigh"],
+["prey", "prey"]
+ ]},
  {key:"music", label:"2nd Grade Vocab: Many Ways to Enjoy Music", q:[
 ["shouted with happiness", "cheered", "rhythm", "sounds", "concert"],
 ["a musical program", "concert", "movements", "understood", "music"],
@@ -695,9 +729,9 @@ const QUESTION_SETS = [
  ]},
  {key:"math", label:"2nd Grade Math", gen:mathQs, q:mathQs()}
 ];
-// The picked set is remembered on this device. "music" (this week) is the default.
-// The storage name changed to "badmascots_qset8" so every device starts on this week once.
-let SET_KEY = (()=>{try{const k=localStorage.getItem("badmascots_qset8");if(QUESTION_SETS.some(x=>x.key===k))return k}catch(e){}return "music"})();
+// The picked set is remembered on this device. "fall" (this week) is the default.
+// The storage name changed to "badmascots_qset9" so every device starts on this week once.
+let SET_KEY = (()=>{try{const k=localStorage.getItem("badmascots_qset9");if(QUESTION_SETS.some(x=>x.key===k))return k}catch(e){}return "fall"})();
 function curSet(){return QUESTION_SETS.find(x=>x.key===SET_KEY)||QUESTION_SETS[0]}
 // Spelling sets: "listen" = hear the word and pick the spelling, "type" = hear the word and type it.
 function qMode(){return curSet().mode||""}
@@ -917,7 +951,7 @@ function show(t){
 let run = null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 // This week's sets get big buttons above the list, so they are easy to find. Change this list each week.
-const THIS_WEEK = ["music","musicsp","musicty","forces"];
+const THIS_WEEK = ["fall","fallsp","fallty"];
 function shortLabel(x){const m=x.label.match(/^2nd Grade (\w+)[^(]*(\(.*\))?/);return m?(m[1]+(m[2]?" "+m[2]:"")):x.label}
 function setPicker(){
   const wk=THIS_WEEK.map(k=>QUESTION_SETS.find(x=>x.key===k)).filter(Boolean);
@@ -928,7 +962,7 @@ function setPicker(){
 }
 function wirePicker(){
   const sel=$("#qset"); if(!sel)return;
-  const pick=k=>{SET_KEY=k; try{localStorage.setItem("badmascots_qset8",SET_KEY)}catch(e){}
+  const pick=k=>{SET_KEY=k; try{localStorage.setItem("badmascots_qset9",SET_KEY)}catch(e){}
     WEEK_LABEL=curSet().label; QUESTIONS=curSet().q; BATTLE_QUESTIONS=QUESTIONS; run=null; renderPlay()};
   sel.onchange=()=>pick(sel.value);
   document.querySelectorAll("#tab-play [data-qk]").forEach(b=>b.onclick=()=>pick(b.dataset.qk));
@@ -2464,7 +2498,7 @@ window.__cg = {get S(){return S},get B(){return B},rollCard,PACKS,CARDS,SELL,get
 
 <script type="text/javascript" src="https://www.blogger.com/static/v1/widgets/1098634160-widgets.js"></script>
 <script type='text/javascript'>
-window['__wavt'] = 'AOHn_-2_Df6yVbGbVTCtYKnc7Ndp:1797031128440';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d7132568366547608714','//www.playbadmascots.com/?m\x3d0','7132568366547608714');
+window['__wavt'] = 'AOHn_-3FABgz5GA0BmxuCQND_3va:1797031545165';_WidgetManager._Init('//www.blogger.com/rearrange?blogID\x3d7132568366547608714','//www.playbadmascots.com/?m\x3d0','7132568366547608714');
 _WidgetManager._SetDataContext([{'name': 'blog', 'data': {'blogId': '7132568366547608714', 'title': 'Bad Mascots', 'url': 'https://www.playbadmascots.com/?m\x3d0', 'canonicalUrl': 'https://www.playbadmascots.com/', 'homepageUrl': 'https://www.playbadmascots.com/?m\x3d0', 'searchUrl': 'https://www.playbadmascots.com/search', 'canonicalHomepageUrl': 'https://www.playbadmascots.com/', 'blogspotFaviconUrl': 'https://www.playbadmascots.com/favicon.ico', 'bloggerUrl': 'https://www.blogger.com', 'hasCustomDomain': true, 'httpsEnabled': true, 'enabledCommentProfileImages': true, 'gPlusViewType': 'FILTERED_POSTMOD', 'adultContent': false, 'analyticsAccountNumber': 'G-KQSSN645DZ', 'analytics4': true, 'encoding': 'UTF-8', 'locale': 'en', 'localeUnderscoreDelimited': 'en', 'languageDirection': 'ltr', 'isPrivate': false, 'isMobile': false, 'isMobileRequest': false, 'mobileClass': '', 'isPrivateBlog': false, 'isDynamicViewsAvailable': true, 'feedLinks': '\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Bad Mascots - Atom\x22 href\x3d\x22https://www.playbadmascots.com/feeds/posts/default\x22 /\x3e\n\x3clink rel\x3d\x22alternate\x22 type\x3d\x22application/rss+xml\x22 title\x3d\x22Bad Mascots - RSS\x22 href\x3d\x22https://www.playbadmascots.com/feeds/posts/default?alt\x3drss\x22 /\x3e\n\x3clink rel\x3d\x22service.post\x22 type\x3d\x22application/atom+xml\x22 title\x3d\x22Bad Mascots - Atom\x22 href\x3d\x22https://www.blogger.com/feeds/7132568366547608714/posts/default\x22 /\x3e\n', 'meTag': '\x3clink rel\x3d\x22me\x22 href\x3d\x22https://www.blogger.com/profile/16603420156358977960\x22 /\x3e\n', 'adsenseHostId': 'ca-host-pub-1556223355139109', 'adsenseHasAds': false, 'adsenseAutoAds': false, 'boqCommentIframeForm': true, 'loginRedirectParam': '', 'view': '', 'dynamicViewsCommentsSrc': '//www.blogblog.com/dynamicviews/4224c15c4e7c9321/js/comments.js', 'dynamicViewsScriptSrc': '//www.blogblog.com/dynamicviews/f8852d6862d7ab01', 'plusOneApiSrc': 'https://apis.google.com/js/platform.js', 'disableGComments': true, 'interstitialAccepted': false, 'sharing': {'platforms': [{'name': 'Get link', 'key': 'link', 'shareMessage': 'Get link', 'target': ''}, {'name': 'Facebook', 'key': 'facebook', 'shareMessage': 'Share to Facebook', 'target': 'facebook'}, {'name': 'BlogThis!', 'key': 'blogThis', 'shareMessage': 'BlogThis!', 'target': 'blog'}, {'name': 'X', 'key': 'twitter', 'shareMessage': 'Share to X', 'target': 'twitter'}, {'name': 'Pinterest', 'key': 'pinterest', 'shareMessage': 'Share to Pinterest', 'target': 'pinterest'}, {'name': 'Email', 'key': 'email', 'shareMessage': 'Email', 'target': 'email'}], 'disableGooglePlus': true, 'googlePlusShareButtonWidth': 0, 'googlePlusBootstrap': '\x3cscript type\x3d\x22text/javascript\x22\x3ewindow.___gcfg \x3d {\x27lang\x27: \x27en\x27};\x3c/script\x3e'}, 'hasCustomJumpLinkMessage': false, 'jumpLinkMessage': 'Read more', 'pageType': 'index', 'pageName': '', 'pageTitle': 'Bad Mascots', 'metaDescription': 'Bad Mascots is a free vocabulary card-battle game for kids. Answer word questions, earn tokens, open packs, and battle spooky mascots.'}}, {'name': 'features', 'data': {}}, {'name': 'messages', 'data': {'edit': 'Edit', 'linkCopiedToClipboard': 'Link copied to clipboard!', 'ok': 'Ok', 'postLink': 'Post Link'}}, {'name': 'template', 'data': {'name': 'custom', 'localizedName': 'Custom', 'isResponsive': true, 'isAlternateRendering': false, 'isCustom': true}}, {'name': 'view', 'data': {'classic': {'name': 'classic', 'url': '?view\x3dclassic'}, 'flipcard': {'name': 'flipcard', 'url': '?view\x3dflipcard'}, 'magazine': {'name': 'magazine', 'url': '?view\x3dmagazine'}, 'mosaic': {'name': 'mosaic', 'url': '?view\x3dmosaic'}, 'sidebar': {'name': 'sidebar', 'url': '?view\x3dsidebar'}, 'snapshot': {'name': 'snapshot', 'url': '?view\x3dsnapshot'}, 'timeslide': {'name': 'timeslide', 'url': '?view\x3dtimeslide'}, 'isMobile': false, 'title': 'Bad Mascots', 'description': 'Bad Mascots is a free vocabulary card-battle game for kids. Answer word questions, earn tokens, open packs, and battle spooky mascots.', 'url': 'https://www.playbadmascots.com/?m\x3d0', 'type': 'feed', 'isSingleItem': false, 'isMultipleItems': true, 'isError': false, 'isPage': false, 'isPost': false, 'isHomepage': true, 'isArchive': false, 'isLabelSearch': false}}]);
 </script>
 </body>
